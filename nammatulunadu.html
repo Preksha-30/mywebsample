@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Namma Tulunadu</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;font-family:"Poppins",sans-serif;scroll-behavior:smooth}
+  body{background:#111;color:#ffffff74}
+
+  /* Background video */
+  #bg-video{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+
+  /* Header */
+  header{
+    position:fixed;top:0;left:0;right:0;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:14px 36px;background:rgba(0,0,0,0.72);z-index:1000;
+    gap:16px;
+  }
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand img{width:56px;height:56px;border-radius:8px;object-fit:cover}
+  header h1{font-size:1.3rem;color:#ffcc00}
+  nav ul{display:flex;gap:18px;list-style:none}
+  nav a{color:#e8e7f0;text-decoration:none;font-weight:600}
+  nav a:hover{color:#ffcc00}
+
+  /* Sections */
+  main{padding-top:88px}
+  section{padding:64px 26px;text-align:center}
+  h2{color:#ffcc00;margin-bottom:10px;font-size:1.8rem}
+  p{max-width:900px;margin:0 auto 18px;color:#e6e6e6;line-height:1.6}
+
+  /* Home */
+  #home{min-height:72vh;display:flex;flex-direction:column;justify-content:center;align-items:center}
+  .explore-btn{background:#ffcc00;color:#000;padding:10px 20px;border-radius:24px;border:none;cursor:pointer;font-weight:700}
+
+  /* Culture */
+  .culture-container{display:flex;flex-wrap:wrap;gap:20px;justify-content:center;margin-top:20px}
+  .culture-card{width:220px;background:rgba(255,255,255,0.05);padding:12px;border-radius:12px;text-align:center}
+  .culture-card img{width:100%;height:140px;object-fit:cover;border-radius:8px;margin-bottom:8px}
+
+  /* Gallery */
+  .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;padding:10px;margin-top:12px}
+  .gallery img{width:100%;height:180px;object-fit:cover;border-radius:8px;display:block}
+
+  /* Places */
+  .places-container{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;padding:14px;margin-top:12px}
+  .place-item{
+    background:rgba(255,255,255,0.06);padding:14px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,0.35);
+    color:#fff;text-align:center;transition:transform .25s;
+  }
+  .place-item:hover{transform:translateY(-6px)}
+  .place-item img{width:100%;height:160px;object-fit:cover;border-radius:8px;margin-bottom:10px}
+  .place-item h3{color:#ffcc00;margin-bottom:6px}
+
+  /* Feedback */
+  .feedback-form{max-width:620px;margin:0 auto;background:rgba(13, 20, 122, 0.95);padding:18px;border-radius:12px;color:#111}
+  .form-group{margin-bottom:12px;text-align:left}
+  .form-group label{display:block;font-weight:600;margin-bottom:6px;color:#04274a}
+  .form-group input,.form-group textarea{width:100%;padding:10px;border:1px solid #ccc;border-radius:8px}
+  .submit-btn{background:#0078d4;color:#fff;padding:10px 20px;border-radius:8px;border:none;cursor:pointer}
+
+  /* Map */
+  .map-container{max-width:920px;margin:20px auto;border-radius:12px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,0.3)}
+  .map-container iframe{width:100%;height:420px;border:0;display:block}
+
+  /* Footer */
+  footer{padding:22px;text-align:center;background:linear-gradient(90deg,#00264d,#004080);color:#fff;margin-top:24px}
+  footer p{margin-bottom:8px}
+
+  /* fallback placeholder style for broken images */
+  img.placeholder{background:#444;display:block;object-fit:contain}
+  @media (max-width:720px){
+    header{padding:10px 14px}
+    section{padding:40px 14px}
+    .culture-card{width:45%}
+  }
+</style>
+</head>
+<body>
+
+  <!-- Background video -->
+  <video id="bg-video" autoplay muted loop playsinline>
+    <source src="tulunadu.mp4" type="video/mp4">
+    <!-- fallback text will show if browser doesn't support video -->
+  </video>
+
+  <!-- Header -->
+  <header>
+    <div class="brand">
+      <!-- logo file name used below: tulunaduflag.png -->
+      <img id="site-logo" src="tulunadu_flag.jpg" alt="Tulunadu Flag">
+      <h1>Namma Tulunadu</h1>
+    </div>
+
+    <nav>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#culture">Culture</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#places">Places</a></li>
+        <li><a href="#feedback">Join Us</a></li>
+        <li><a href="#map">Map</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Home -->
+    <section id="home">
+      <h2>Welcome to Namma Tulunadu</h2>
+      <p>Explore the land of culture, tradition, and the warm-hearted people of Tulunadu — from coastal beauty to divine heritage.</p>
+      <button class="explore-btn" onclick="document.querySelector('#about').scrollIntoView({behavior:'smooth'})">Explore</button>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+      <h2>About Tulunadu</h2>
+      <p>
+  Tulunadu, nestled between the majestic Western Ghats and the serene Arabian Sea, is a land blessed with natural beauty, ancient traditions, and warm-hearted people. It stretches across the coastal districts of Dakshina Kannada and Udupi in Karnataka, forming a unique cultural region where modern life harmoniously coexists with age-old customs.
+</p>
+
+<p>
+  The region derives its name from the native language <strong>Tulu</strong>, spoken by millions of people who take immense pride in their heritage. Tulunadu is famous for its distinct rituals, festivals, cuisine, and art forms that reflect the deep spiritual and cultural roots of its people. Every festival, from Kambala to Bhoota Kola, tells a story of faith, community, and nature’s rhythm.
+</p>
+
+<p>
+  The land is also known for its educational excellence, entrepreneurship, and hospitality. Cities like Mangalore and Udupi have grown into major centers of trade, technology, and education while still preserving their traditional charm. From the bustling coastal markets to the tranquil temple towns, Tulunadu embodies the perfect blend of progress and culture.
+</p>
+
+<p>
+  Visitors are drawn to its pristine beaches, sacred temples, lush greenery, and the warmth of its people. Whether you come to experience its vibrant festivals, savor its delicious cuisine, or simply soak in its natural splendor — Tulunadu always welcomes you with open arms and a proud smile.
+</p>
+
+    </section>
+
+    <!-- Culture -->
+    <section id="culture">
+      <h2>Culture & Tradition</h2>
+      <p style="max-width: 850px; margin: 0 auto 30px; font-size: 1.1rem; line-height: 1.6; color: #ddd;">
+  The culture of Tulunadu is a colorful tapestry woven with faith, folklore, art, and ancient customs. Every dance, song, and ritual here carries the rhythm of devotion and the heartbeat of community life. 
+  Rooted deeply in spirituality and nature, the traditions of Tulunadu reflect harmony between humans, the divine, and the environment. 
+  From the powerful performances of Yakshagana to the thrilling buffalo races of Kambala, and from the mystical rituals of Bhoota Kola to the fierce energy of Pili Vesha — each tradition tells the story of Tulunadu’s unbroken connection to its ancestral soul.
+</p>
+
+      <div class="culture-container">
+        <div class="culture-card">
+          <img src="yakshagana.jpg" alt="Yakshagana">
+          <h3>Yakshagana</h3>
+        </div>
+        <div class="culture-card">
+          <img src="kambala.jpg" alt="Kambala">
+          <h3>Kambala</h3>
+        </div>
+        <div class="culture-card">
+          <img src="nema.jpg" alt="Bhoota Kola">
+          <h3>Bhoota Kola</h3>
+        </div>
+        <div class="culture-card">
+          <img src="pilivesha.jpg" alt="Pilivesha">
+          <h3>Pilivesha</h3>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery -->
+    <section id="gallery">
+      <h2>Gallery</h2>
+      <div class="gallery">
+        <!-- image1..image28 -->
+        <img src="image1.jpg" alt="">
+        <img src="image2.jpg" alt="">
+        <img src="image3.jpg" alt="">
+        <img src="image4.jpg" alt="">
+        <img src="image5.jpg" alt="">
+        <img src="image6.jpg" alt="">
+        <img src="image7.jpg" alt="">
+        <img src="image8.jpg" alt="">
+        <img src="image9.jpg" alt="">
+        <img src="image10.jpg" alt="">
+        <img src="image11.jpg" alt="">
+        <img src="image12.jpg" alt="">
+        <img src="image13.jpg" alt="">
+        <img src="image14.jpg" alt="">
+        <img src="image15.jpg" alt="">
+        <img src="image16.jpg" alt="">
+        <img src="image17.jpg" alt="">
+        <img src="image18.jpg" alt="">
+        <img src="image19.jpg" alt="">
+        <img src="image20.jpg" alt="">
+        <img src="image21.jpg" alt="">
+        <img src="image22.jpg" alt="">
+        <img src="image23.jpg" alt="">
+        <img src="image24.jpg" alt="">
+        <img src="image25.jpg" alt="">
+        <img src="image26.jpg" alt="">
+        <img src="image27.jpg" alt="">
+        <img src="image28.jpg" alt="">
+      </div>
+    </section>
+
+    <!-- Places (with images) -->
+    <section id="places">
+      <h2>Famous Places to Visit in Tulunadu</h2>
+      <p>Explore iconic destinations that reflect Tulunadu’s charm, spirituality, and coastal beauty.</p>
+
+      <div class="places-container">
+        <div class="place-item">
+          <img class="place-img" src="bekal_fort.jpg" alt="Bekal Fort">
+          <h3>Bekal Fort</h3>
+          <p>One of South India's largest and most scenic forts, offering panoramic views of the Arabian Sea.</p>
+        </div>
+
+        <div class="place-item">
+          <img class="place-img" src="malpe_beach.jpg" alt="Malpe Beach">
+          <h3>Malpe Beach</h3>
+          <p>A pristine coastal paradise known for golden sands and trips to St. Mary’s Island.</p>
+        </div>
+
+        <div class="place-item">
+          <img class="place-img" src="st_marys_island.jpg" alt="St. Mary’s Island">
+          <h3>St. Mary's Island</h3>
+          <p>Famous for its rare hexagonal basalt rock formations and turquoise waters near Udupi.</p>
+        </div>
+
+        <div class="place-item">
+          <img class="place-img" src="dharmasthala.jpg" alt="Dharmasthala">
+          <h3>Dharmasthala</h3>
+          <p>A major pilgrimage center symbolizing charity, faith, and community harmony.</p>
+        </div>
+
+        <div class="place-item">
+          <img class="place-img" src="kukke_subramanya.jpg" alt="Kukke Subramanya">
+          <h3>Kukke Subramanya</h3>
+          <p>Temple town set in the Western Ghats, dedicated to Lord Subramanya and surrounded by scenic hills.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feedback -->
+    <section id="feedback">
+      <h2>Join Us / Share Your Feedback</h2>
+      <p>We’d love to hear from you — share your thoughts or get involved.</p>
+
+      <form class="feedback-form" onsubmit="return false;">
+        <div class="form-group">
+          <label for="name">Full name</label>
+          <input id="name" type="text" required>
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input id="email" type="email" required>
+        </div>
+        <div class="form-group">
+          <label for="msg">Message</label>
+          <textarea id="msg" rows="4" required></textarea>
+        </div>
+        <button class="submit-btn" type="submit">Send Feedback</button>
+      </form>
+    </section>
+
+    <!-- Map -->
+    <section id="map">
+      <h2>Explore Tulunadu on Map</h2>
+      <p>Discover Mangalore and Udupi on the map.</p>
+      <div class="map-container">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3927.262420321793!2d74.8559563748064!3d12.914141487392675!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba35b1dbefb2e65%3A0x34cc2e3a1ac1dc1b!2sMangalore%2C%20Karnataka!5e0!3m2!1sen!2sin!4v1731259452734!5m2!1sen!2sin"
+          loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Namma Tulunadu | Designed with ❤️ by Preksha</p>
+  </footer>
+
+<script>
+/* If an image fails to load, replace it with a small SVG placeholder so layout stays intact */
+function makePlaceholderSVG(text, w = 400, h = 250) {
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='${w}' height='${h}'>
+    <rect width='100%' height='100%' fill='#333'/>
+    <text x='50%' y='50%' fill='#fff' font-size='16' font-family='Arial' dominant-baseline='middle' text-anchor='middle'>${text}</text>
+  </svg>`;
+  return 'data:image/svg+xml;base64,' + btoa(svg);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  // Important images to check: logo + place images + gallery first few
+  const imgs = document.querySelectorAll('img, video#bg-video');
+  imgs.forEach(el => {
+    if (el.tagName === 'IMG') {
+      el.addEventListener('error', () => {
+        el.classList.add('placeholder');
+        const alt = el.getAttribute('alt') || 'Image not found';
+        el.src = makePlaceholderSVG(alt, 600, 350);
+      });
+      // If already failed to load (cached), check naturalWidth after a short delay
+      setTimeout(() => {
+        if (!el.complete || (el.naturalWidth === 0 && el.naturalHeight === 0)) {
+          el.classList.add('placeholder');
+          const alt = el.getAttribute('alt') || 'Image not found';
+          el.src = makePlaceholderSVG(alt, 600, 350);
+        }
+      }, 300);
+    } else if (el.tagName === 'VIDEO') {
+      // If video fails to load, hide it gracefully
+      el.addEventListener('error', () => { el.style.display = 'none'; document.body.style.background = '#000'; });
+    }
+  });
+
+  // feedback form alert
+  const form = document.querySelector('.feedback-form');
+  if (form) form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    alert('Thank you for your feedback! 💬');
+    form.reset();
+  });
+});
+</script>
+</body>
+</html>
